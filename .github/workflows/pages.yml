@@ -1,0 +1,53 @@
+name: Publish documentation site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install documentation dependencies
+        run: python -m pip install 'mkdocs-material>=9,<10'
+      - name: Assemble existing Markdown documentation
+        shell: bash
+        run: |
+          mkdir -p _site_src
+          cp README.md _site_src/index.md
+          cp README.pt-BR.md ROADMAP.md CONTRIBUTING.md _site_src/
+          for dir in [0-9][0-9]-*; do
+            if [ -d "$dir" ]; then
+              cp -R "$dir" _site_src/
+            fi
+          done
+      - name: Build documentation
+        run: mkdocs build --clean
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

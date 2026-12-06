@@ -1,0 +1,44 @@
+site_name: Data Engineering Knowledge Base
+site_description: Practical documentation, examples, and labs in Data Engineering, AWS, Spark, ML and MLOps.
+site_url: https://alanraph.github.io/knowledge-base/
+repo_url: https://github.com/alanraph/knowledge-base
+repo_name: alanraph/knowledge-base
+
+docs_dir: _site_src
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - tables
+
+exclude_docs: |
+  /__pycache__/
+  /tests/
+  /.github/
